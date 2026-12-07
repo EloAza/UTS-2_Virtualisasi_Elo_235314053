@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - laravel-net
+
+  adminer:
+    image: adminer:latest
+    container_name: laravel-adminer
+    restart: unless-stopped
+    ports:
+      - "8000:8080"
+    depends_on:
+      - db
+    networks:
+      - laravel-net
+
+  db:
+    image: mysql:8.0
+    container_name: laravel-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: belajar_laravel
+      MYSQL_USER: elo_235314053
+      MYSQL_PASSWORD: pass_elo_235314053
+      MYSQL_ROOT_PASSWORD: root_elo_235314053
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - laravel-net
+
+networks:
+  laravel-net:
+    driver: bridge
+
+volumes:
+  dbdata:
